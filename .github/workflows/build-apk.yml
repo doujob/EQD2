@@ -1,30 +1,17 @@
-plugins {
-    id("com.android.application")
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
-
-android {
-    namespace = "fr.dosimetrie.eqd2"
-    compileSdk = 35
-
-    defaultConfig {
-        applicationId = "fr.dosimetrie.eqd2"
-        minSdk = 24
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
     }
 }
 
-// Aucune dépendance : l'application n'utilise que le framework Android.
-dependencies { }
+rootProject.name = "EQD2"
+include(":app")
